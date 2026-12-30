@@ -54,12 +54,12 @@ export default async function ChapterDetail({
     ...parallel,
   ]);
 
-  // 관계를 유형별로 묶기 (중복 제거)
-  const byType = new Map<string, string[]>();
+  // 관계를 유형별로 묶기 (중복 제거), note도 함께 수집
+  const byType = new Map<string, { id: string; note?: string }[]>();
   for (const { relation, otherId } of relations) {
     if (alreadyShown.has(otherId)) continue; // 선수/병렬과 중복이면 관계 섹션에서 생략
     const arr = byType.get(relation.relation_type) ?? [];
-    if (!arr.includes(otherId)) arr.push(otherId);
+    if (!arr.some((x) => x.id === otherId)) arr.push({ id: otherId, note: relation.note });
     byType.set(relation.relation_type, arr);
   }
 
@@ -132,7 +132,7 @@ export default async function ChapterDetail({
         {byType.size === 0 ? (
           <p className="rel-empty">연결된 관계가 없어요.</p>
         ) : (
-          [...byType.entries()].map(([type, ids]) => {
+          [...byType.entries()].map(([type, items]) => {
             const ui = RELATION_UI[type as keyof typeof RELATION_UI];
             return (
               <div className="rel-group" key={type}>
@@ -141,8 +141,11 @@ export default async function ChapterDetail({
                 </span>
                 <span className="rel-desc">{ui.desc}</span>
                 <div className="chip-row">
-                  {ids.map((id) => <ChapterLink key={id} id={id} />)}
+                  {items.map((it) => <ChapterLink key={it.id} id={it.id} />)}
                 </div>
+                {items.filter((it) => it.note).map((it) => (
+                  <p className="rel-note" key={`note-${it.id}`}>ℹ️ {it.note}</p>
+                ))}
               </div>
             );
           })
