@@ -82,9 +82,22 @@ export default async function ChapterDetail({
       <h1 className="page-title">{chapter.title_ko}</h1>
       <p className="page-sub">{chapter.title_en}</p>
 
+      {code === "B-06" && (
+        <section className="rel-section" style={{ borderColor: "var(--accent)" }}>
+          <h2 className="rel-h2">📖 학습 콘텐츠</h2>
+          <p className="rel-desc" style={{ marginBottom: 10 }}>
+            이 단원에는 완성된 교과서 본문이 있어요. 눌러서 학습을 시작하세요.
+          </p>
+          <Link href="/lesson/B-06-02" className="lesson-link-card">
+            <span className="chip-code">B-06-02</span> 산화적 인산화
+            <span className="lesson-link-arrow">→ 본문 보기</span>
+          </Link>
+        </section>
+      )}
+
       <div className="notice">
-        이 단원의 본문(교과서 내용)은 아직 작성 중이에요. 지금은 이 단원과 다른 단원의
-        <strong> 학습 연결 관계</strong>를 보여줍니다. 아래 단원을 눌러 이동할 수 있어요.
+        이 아래는 이 단원과 다른 단원의 <strong>학습 연결 관계</strong>입니다 (선수·병렬·관계).
+        단원을 눌러 이동할 수 있어요.
       </div>
 
       {/* 선수 지식 */}

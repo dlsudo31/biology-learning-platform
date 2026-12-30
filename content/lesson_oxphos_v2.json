@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "sprint": "Sprint 1 - Step 2 (Pilot Lesson Complete Draft)",
+    "skeleton_version_ref": 6,
+    "version": 2,
+    "status": "Approved",
+    "author": "Gemini",
+    "target_lesson_id": "lesson_oxphos",
+    "curriculum_code": "B-06-02",
+    "scope_boundary_ref": "bound_mito_oxphos",
+    "previous_version": 1,
+    "addressed_review_ids": ["M-01","M-02","M-03","m-01","m-02","m-03","m-04","ref_doi_pmid_update"],
+    "pending_minor_reviews": ["m-05","m-06","m-07","ref-01"]
+  },
+  "lesson": {
+    "id": "lesson_oxphos",
+    "curriculum_code": "B-06-02",
+    "subject_id": "subj_cell_bio",
+    "chapter_id": "chap_mito_energy",
+    "title_ko": "산화적 인산화",
+    "title_en": "Oxidative Phosphorylation",
+    "level": 2,
+    "order_index": 2,
+    "estimated_minutes": 35,
+    "status": "Approved",
+    "scope_boundary_ref": "bound_mito_oxphos",
+    "chapter_relation_refs": ["rel_chap_001"],
+    "objectives_count": 9,
+    "sections_count": 11,
+    "term_ids": ["term_oxidative_phosphorylation","term_electron_transport_chain","term_chemiosmosis","term_proton_motive_force","term_atp_synthase","term_redox","term_membrane_potential","term_inner_mito_membrane","term_outer_mito_membrane","term_cristae","term_intermembrane_space","term_mito_matrix","term_mito_dynamics","term_nadh","term_fadh2","term_complex_i","term_complex_ii","term_complex_iii","term_complex_iv","term_ubiquinone","term_cytochrome_c","term_terminal_electron_acceptor","term_hypoxia","term_uncoupler","term_ucp1"],
+    "reference_ids": ["ref_alberts_mboc_ch14","ref_lehninger_ch19","ref_lodish_mcb_ch12","ref_mitchell_1961","ref_boyer_1997"],
+    "question_ids": ["q_oxphos_01","q_oxphos_02","q_oxphos_03"],
+    "paper_ids": ["paper_mitchell_1961","paper_boyer_1997"],
+    "related_ids": ["chap_biochem_oxphos","chap_bioenergetics","chap_glycolysis_tca","term_atp_synthase","term_proton_motive_force","term_chemiosmosis","term_complex_ii"]
+  },
+  "counts": {"objectives": 9, "sections": 11, "terms": 25, "questions": 3, "papers": 2, "references": 5},
+  "valid_chapter_refs": ["chap_mito_energy","chap_biochem_oxphos","chap_bioenergetics","chap_glycolysis_tca","chap_membrane_transport","chap_bio_thermodynamics"]
+}
