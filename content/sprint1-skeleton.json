@@ -1,0 +1,33 @@
+{
+  "subjects": [
+    { "id": "subj_foundations", "curriculum_code": "A" },
+    { "id": "subj_cell_bio", "curriculum_code": "B" },
+    { "id": "subj_biochemistry", "curriculum_code": "C" },
+    { "id": "subj_mol_bio", "curriculum_code": "D" },
+    { "id": "subj_genetics", "curriculum_code": "E" },
+    { "id": "subj_microbiology", "curriculum_code": "F" },
+    { "id": "subj_immunology", "curriculum_code": "G" },
+    { "id": "subj_physiology", "curriculum_code": "H" },
+    { "id": "subj_dev_bio", "curriculum_code": "I" },
+    { "id": "subj_evo_eco", "curriculum_code": "J" },
+    { "id": "subj_struct_bio", "curriculum_code": "K" },
+    { "id": "subj_bioinformatics", "curriculum_code": "L" },
+    { "id": "subj_exp_bio", "curriculum_code": "M" }
+  ],
+  "chapter_counts": {
+    "A": 6, "B": 10, "C": 10, "D": 9, "E": 9, "F": 8,
+    "G": 9, "H": 8, "I": 8, "J": 8, "K": 7, "L": 8, "M": 11
+  },
+  "subject_prereq_refs": [
+    "subj_foundations", "subj_foundations", "subj_cell_bio",
+    "subj_cell_bio", "subj_biochemistry", "subj_cell_bio", "subj_mol_bio",
+    "subj_cell_bio", "subj_mol_bio", "subj_cell_bio", "subj_biochemistry", "subj_mol_bio",
+    "subj_cell_bio", "subj_mol_bio", "subj_microbiology",
+    "subj_cell_bio", "subj_biochemistry",
+    "subj_cell_bio", "subj_mol_bio", "subj_genetics",
+    "subj_foundations", "subj_genetics",
+    "subj_biochemistry", "subj_mol_bio",
+    "subj_mol_bio", "subj_genetics", "subj_biochemistry",
+    "subj_foundations", "subj_cell_bio", "subj_biochemistry", "subj_mol_bio"
+  ]
+}

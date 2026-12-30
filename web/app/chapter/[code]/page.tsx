@@ -1,0 +1,145 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  chapters,
+  getSubjectByCode,
+  getChapterById,
+  getPrereq,
+  getRelationsFor,
+  LEVEL_LABELS,
+  STRENGTH_LABELS,
+  RELATION_UI,
+  type Chapter,
+} from "@/data/curriculum";
+
+export function generateStaticParams() {
+  return chapters.map((c) => ({ code: c.curriculum_code }));
+}
+
+function chapterByCode(code: string): Chapter | undefined {
+  return chapters.find((c) => c.curriculum_code === code);
+}
+
+function ChapterLink({ id }: { id: string }) {
+  const c = getChapterById(id);
+  if (!c) return <span>{id}</span>;
+  return (
+    <Link href={`/chapter/${c.curriculum_code}`} className="chip">
+      <span className="chip-code">{c.curriculum_code}</span> {c.title_ko}
+      <span className={`chip-level level-${c.level}`}>Lv.{c.level}</span>
+    </Link>
+  );
+}
+
+export default async function ChapterDetail({
+  params,
+}: {
+  params: Promise<{ code: string }>;
+}) {
+  const { code } = await params;
+  const chapter = chapterByCode(code);
+  if (!chapter) notFound();
+
+  const subject = getSubjectByCode(chapter.curriculum_code.split("-")[0]);
+  const prereq = getPrereq(chapter.id);
+  const required = (prereq?.requires ?? []).filter((r) => r.strength === "required");
+  const recommended = (prereq?.requires ?? []).filter((r) => r.strength === "recommended");
+  const parallel = prereq?.parallel_with ?? [];
+  const relations = getRelationsFor(chapter.id);
+
+  // 관계를 유형별로 묶기
+  const byType = new Map<string, string[]>();
+  for (const { relation, otherId } of relations) {
+    const arr = byType.get(relation.relation_type) ?? [];
+    arr.push(otherId);
+    byType.set(relation.relation_type, arr);
+  }
+
+  return (
+    <div>
+      <p className="breadcrumb">
+        <Link href="/">대시보드</Link> / <Link href="/textbook">교과서</Link> /{" "}
+        {subject && (
+          <Link href={`/textbook/${subject.curriculum_code}`}>{subject.name_ko}</Link>
+        )}{" "}
+        / {chapter.title_ko}
+      </p>
+
+      <div className="chapter-head">
+        <span className="code-badge">{chapter.curriculum_code}</span>
+        <span className={`level-tag level-${chapter.level}`}>
+          Lv.{chapter.level} {LEVEL_LABELS[chapter.level]}
+        </span>
+      </div>
+      <h1 className="page-title">{chapter.title_ko}</h1>
+      <p className="page-sub">{chapter.title_en}</p>
+
+      <div className="notice">
+        이 단원의 본문(교과서 내용)은 아직 작성 중이에요. 지금은 이 단원과 다른 단원의
+        <strong> 학습 연결 관계</strong>를 보여줍니다. 아래 단원을 눌러 이동할 수 있어요.
+      </div>
+
+      {/* 선수 지식 */}
+      <section className="rel-section">
+        <h2 className="rel-h2">먼저 알아야 할 단원 (선수 지식)</h2>
+        {required.length === 0 && recommended.length === 0 ? (
+          <p className="rel-empty">지정된 선수 단원이 없어요. 바로 시작할 수 있습니다.</p>
+        ) : (
+          <>
+            {required.length > 0 && (
+              <div className="rel-group">
+                <span className="rel-tag req">{STRENGTH_LABELS.required}</span>
+                <div className="chip-row">
+                  {required.map((r) => <ChapterLink key={r.id} id={r.id} />)}
+                </div>
+              </div>
+            )}
+            {recommended.length > 0 && (
+              <div className="rel-group">
+                <span className="rel-tag rec">{STRENGTH_LABELS.recommended}</span>
+                <div className="chip-row">
+                  {recommended.map((r) => <ChapterLink key={r.id} id={r.id} />)}
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+
+      {/* 병렬 학습 */}
+      <section className="rel-section">
+        <h2 className="rel-h2">함께 배우면 좋은 단원 (병렬 학습)</h2>
+        {parallel.length === 0 ? (
+          <p className="rel-empty">병렬 추천 단원이 없어요.</p>
+        ) : (
+          <div className="chip-row">
+            {parallel.map((id) => <ChapterLink key={id} id={id} />)}
+          </div>
+        )}
+      </section>
+
+      {/* 단원 간 관계 (유형별) */}
+      <section className="rel-section">
+        <h2 className="rel-h2">연결된 단원 관계</h2>
+        {byType.size === 0 ? (
+          <p className="rel-empty">연결된 관계가 없어요.</p>
+        ) : (
+          [...byType.entries()].map(([type, ids]) => {
+            const ui = RELATION_UI[type as keyof typeof RELATION_UI];
+            return (
+              <div className="rel-group" key={type}>
+                <span className="rel-tag" style={{ background: ui.color }}>
+                  {ui.label}
+                </span>
+                <span className="rel-desc">{ui.desc}</span>
+                <div className="chip-row">
+                  {ids.map((id) => <ChapterLink key={id} id={id} />)}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </section>
+    </div>
+  );
+}

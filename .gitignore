@@ -1,0 +1,13 @@
+# 의존성 (설치 파일 — 올리지 않음)
+web/node_modules/
+node_modules/
+
+# Next.js 빌드 산출물
+web/.next/
+web/out/
+
+# 로그·임시
+*.log
+content/__pycache__/
+.DS_Store
+.kiro/
