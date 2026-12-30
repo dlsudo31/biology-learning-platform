@@ -3,12 +3,13 @@
     "schema_version": "1.0",
     "sprint": "Sprint 1 - Step 1 (Master Skeleton)",
     "version": 6,
-    "previous_version": 4,
-    "status": "Review Required",
+    "previous_version": 5,
+    "status": "Approved",
     "author": "Gemini",
     "order_index_policy": "order_index는 기본 화면 탐색 순서이며 엄격한 선수과목 순서가 아님.",
     "design_change_notes": [
-      "v6(rev_v5_001 확정): B-10 title_ko를 '세포 노화와 세포 상태 가소성'으로 확정 반영(이전 파일에 원제가 잔존)."
+      "v6(rev_v5_001 확정): B-10 title_ko를 '세포 노화와 세포 상태 가소성'으로 확정 반영(이전 파일에 원제가 잔존).",
+      "v6 확정: ChatGPT 집중 재검토에서 교육적 골격 Approved 권고(Critical 0, Major 0). previous_version=5 수정, rev_v5_005 UI 중복 제거 독립 검증(E-09 페이지 L-01 링크 1회) 완료."
     ]
   },
   "subjects": [
