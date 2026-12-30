@@ -47,11 +47,19 @@ export default async function ChapterDetail({
   const parallel = prereq?.parallel_with ?? [];
   const relations = getRelationsFor(chapter.id);
 
-  // 관계를 유형별로 묶기
+  // 중복 노출 방지(ChatGPT rev_v5_005): 이미 선수/병렬로 표시된 단원은 관계 섹션에서 제외
+  const alreadyShown = new Set<string>([
+    ...required.map((r) => r.id),
+    ...recommended.map((r) => r.id),
+    ...parallel,
+  ]);
+
+  // 관계를 유형별로 묶기 (중복 제거)
   const byType = new Map<string, string[]>();
   for (const { relation, otherId } of relations) {
+    if (alreadyShown.has(otherId)) continue; // 선수/병렬과 중복이면 관계 섹션에서 생략
     const arr = byType.get(relation.relation_type) ?? [];
-    arr.push(otherId);
+    if (!arr.includes(otherId)) arr.push(otherId);
     byType.set(relation.relation_type, arr);
   }
 
