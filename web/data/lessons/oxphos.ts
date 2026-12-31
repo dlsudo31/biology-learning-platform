@@ -1,6 +1,7 @@
-// B-06-02 산화적 인산화 — 승인된 교육 콘텐츠 (Gemini v3, ChatGPT Approved)
-// 출처: Sprint 1 Step 2, review_oxphos_v2_002 (Approved) + v3 Minor 반영(m-05·m-06·m-07·ref-01)
-// v3: 산소 표현 정밀화, Δψ 기여도 일반화 완화, FADH₂ 숙신산 경로 범위 명시, 논문 uncertain 통일
+// B-06-02 산화적 인산화 — 교육 콘텐츠 (Gemini v3→v4 반영 중, 최종 독립 재검토 대기)
+// v2: ChatGPT Approved. v3: m-05·m-06·m-07·ref-01 반영.
+// v4(진행): m-08(FADH₂ 숙신산·결합 FAD 범위 4절표·Q1 통일), m-09(Alberts 서지 Compartmentation 오타 — JSON references 본체), m-10(메타 갱신)
+// status: Review Required (ChatGPT v4 독립 재검토 전까지)
 
 export interface LessonObjective { id: string; text: string; }
 export interface LessonSection { index: number; key: string; title_ko: string; content_md: string; }
@@ -37,7 +38,7 @@ export const oxphosLesson: LessonContent = {
   title_ko: "산화적 인산화",
   title_en: "Oxidative Phosphorylation",
   level: 2,
-  status: "Approved",
+  status: "Review Required",
   estimated_minutes: 35,
   objectives: [
     { id: "obj_oxphos_01", text: "전자전달계(ETC), 화학삼투, ATP 합성 사이의 간접 짝지음 인과관계를 단계적으로 설명할 수 있다." },
@@ -54,7 +55,7 @@ export const oxphosLesson: LessonContent = {
     { index: 1, key: "overview", title_ko: "1. 핵심 개요: 산화적 인산화의 전체 흐름", content_md: "진핵세포가 호기성 세포호흡으로 얻는 ATP의 대부분은 **산화적 인산화(oxidative phosphorylation)**로 만들어진다. 핵심은 **간접 짝지음**이다. 전자 전달 자체가 ATP를 직접 만들지 않고, 산소가 직접 ATP를 만들지도 않는다.\n\n1. **전자전달계(ETC)**가 NADH·FADH₂의 전자를 산소까지 단계적으로 전달한다.\n2. 이 에너지로 양성자(H⁺)를 기질에서 막간공간으로 펌핑해 **양성자 구동력(PMF)**을 만든다.\n3. H⁺가 **ATP 합성효소**를 통해 기질로 돌아올 때 그 에너지로 ADP+Pi → ATP가 합성된다(**화학삼투**).\n\n> **학습 범위:** 이 단원(B-06-02)은 구획화와 전체 인과 흐름을 다루는 Level 2 개괄이다. ΔE'° 정량·복합체별 화학·Q 회로·회전 촉매 상세 기전은 심화 단원 C-08에서 다룬다." },
     { index: 2, key: "structure", title_ko: "2. 미토콘드리아 구획화와 구조적 토대", content_md: "- **외막:** 포린이 많아 이온·저분자가 비교적 자유롭게 통과.\n- **내막:** 카디오리핀이 풍부하고 **H⁺에 강한 불투과성**을 유지해 펌핑된 H⁺가 되돌아오지 못하게 막는다.\n- **크리스타:** 내막이 접혀 복합체·ATP 합성효소가 배치될 표면적을 극대화.\n- **막간공간**(낮은 pH, +전하)과 **기질**(높은 pH, −전하; 시트르산 회로·β-산화 장소).\n\n> **보충 — 미토콘드리아 역동성:** 미토콘드리아는 융합·분열을 반복하며 형태를 바꾸고 대사 적응·품질관리와 연관되지만, 융합·분열 자체가 내막이나 호흡 복합체를 단순 보수하는 단일 기전은 아니다." },
     { index: 3, key: "inputs", title_ko: "3. 세포호흡 연계: 해당과정·시트르산 회로 → 전자전달계", content_md: "- **NADH**는 복합체 I에 전자를 전달 → I → CoQ → III → 사이토크롬 c → IV. 양성자는 **I·III·IV** 세 곳에서 펌핑.\n- **시트르산 회로의 숙신산 산화에서 생성되는 FADH₂ 유래 전자**는 복합체 I을 건너뛰고 **복합체 II**를 통해 CoQ로 전달된다. 복합체 II에 결합된 FAD가 숙신산 산화에서 전자를 받아 FADH₂로 환원된 뒤 CoQ로 전달. 복합체 II는 양성자를 펌핑하지 않으므로 이 경로의 FADH₂ 유래 전자는 **III·IV 두 곳**에서만 펌핑에 기여 → NADH보다 ATP 기여량이 적다." },
-    { index: 4, key: "etc", title_ko: "4. 전자전달계의 구성과 작동 (복합체 I~IV · 운반체 · 산소)", content_md: "| 구성 | 전달 경로 | H⁺ 펌핑 |\n|---|---|---|\n| 복합체 I (NADH 탈수소효소) | NADH → CoQ | 예 |\n| 복합체 II (숙신산 탈수소효소) | 숙신산(FADH₂) → CoQ | **아니오** |\n| 유비퀴논(CoQ) | I·II → III | 운반체 |\n| 복합체 III (bc₁) | CoQ → 사이토크롬 c | 예 |\n| 사이토크롬 c | III → IV | 운반체 |\n| 복합체 IV (사이토크롬 c 산화효소) | 사이토크롬 c → O₂ (H₂O) | 예 |\n\n**핵심 3가지:** ① 복합체 II는 양성자 펌핑 안 함. ② CoQ(막 내부 이동)·사이토크롬 c(막간공간 측 이동)는 이동성 운반체. ③ 산소는 최종 전자 수용체로 물을 만들어 전자 흐름을 지속시킨다(ATP 직접 원료 아님).\n\n*심화(C-08):* 보결분자단(FMN·Fe-S·헴), Q 회로, ΔE'° 계산." },
+    { index: 4, key: "etc", title_ko: "4. 전자전달계의 구성과 작동 (복합체 I~IV · 운반체 · 산소)", content_md: "| 구성 | 전달 경로 | H⁺ 펌핑 |\n|---|---|---|\n| 복합체 I (NADH 탈수소효소) | NADH → CoQ | 예 |\n| 복합체 II (숙신산 탈수소효소) | 숙신산 → (결합 FAD→FADH₂) → CoQ | **아니오** |\n| 유비퀴논(CoQ) | I·II → III | 운반체 |\n| 복합체 III (bc₁) | CoQ → 사이토크롬 c | 예 |\n| 사이토크롬 c | III → IV | 운반체 |\n| 복합체 IV (사이토크롬 c 산화효소) | 사이토크롬 c → O₂ (H₂O) | 예 |\n\n**핵심 3가지:** ① 복합체 II는 양성자 펌핑 안 함. ② CoQ(막 내부 이동)·사이토크롬 c(막간공간 측 이동)는 이동성 운반체. ③ 산소는 최종 전자 수용체로 물을 만들어 전자 흐름을 지속시킨다(ATP 직접 원료 아님).\n\n*심화(C-08):* 보결분자단(FMN·Fe-S·헴), Q 회로, ΔE'° 계산." },
     { index: 5, key: "pmf", title_ko: "5. 화학삼투와 양성자 구동력(PMF)", content_md: "내막이 H⁺에 불투과성이라, 복합체 I·III·IV의 펌핑으로 막을 사이에 둔 **전기화학적 양성자 기울기**가 형성된다. 이 에너지가 **양성자 구동력(PMF)**이며 두 성분으로 구성된다.\n1. **화학적 기울기(ΔpH):** 막간공간 H⁺ 농도가 더 높음.\n2. **전기적 막전위(Δψ):** H⁺가 빠져나가며 기질 −, 막간공간 +로 전하 분리.\n\n두 성분 모두 H⁺를 기질로 되돌리려는 방향으로 작용한다. **두 성분의 상대적 기여도는 생리적 조건에 따라 달라질 수 있으며, 일반적인 미토콘드리아에서는 막전위(Δψ)가 중요한 기여 요소이다.** 이 원리가 피터 미첼의 **화학삼투**다.\n\n*심화(C-08):* ΔpH·Δψ를 통합한 PMF 정량식." },
     { index: 6, key: "atp", title_ko: "6. ATP 합성효소와 ATP 생성 (생성량 가변성)", content_md: "막간공간의 H⁺가 기질로 돌아오는 **주된 경로**는 **ATP 합성효소(복합체 V)**의 통로다(그 밖에 수송체·자연 누출·짝풀림 단백질 등 우회 경로도 존재).\n\n- F₀(막 통로) + F₁(기질 쪽 촉매). H⁺가 흐르며 구조 변화를 일으켜 ADP+Pi → ATP 합성을 구동.\n- **고정 정수(38/36 ATP)로 단정하지 않는 이유:** 기질·ATP 수송 비용, 셔틀 경로 차이, 양성자 누출·c-소단위 수 차이. 따라서 포도당 1분자당 **약 30~32 ATP 근사 범위**로 이해.\n\n*심화(C-08):* 회전 촉매·결합 변화 기전." },
     { index: 7, key: "perturbation", title_ko: "7. 산소 부족·저해제·짝풀림에 따른 연쇄 예측", content_md: "| 조건 | 전자 흐름/O₂ | PMF | ATP | 핵심 |\n|---|---|---|---|---|\n| 저산소증 | 저하 | 감소 | 저하 | O₂ 부족으로 복합체 IV 제한 |\n| 무산소 | 정지 | 붕괴 | 중단 | 최종 수용체 없음, 상류 환원 축적 |\n| 복합체 I 저해(로테논) | NADH기질 차단 / 숙신산기질 유지 | 조건부 | 조건부 | 기질 종류에 따라 다름 |\n| 복합체 IV 저해(CN⁻·CO) | 중단 | 붕괴 | 중단 | 기질 무관 전반 억제 |\n| ATP 합성효소 저해(올리고마이신) | 연동 감소 | 과도 증가 | 중단 | 역압으로 펌핑 억제 |\n| 짝풀림제(DNP·UCP1) | 유지/급증 | 소실 | 급감 | H⁺ 누출, 에너지가 **열**로 |\n\n**ATP 합성효소 저해 vs 짝풀림**: 둘 다 ATP↓지만, 저해제는 O₂ 소비도↓, 짝풀림제는 O₂ 소비↑·열 발생(갈색지방 UCP1)." },
@@ -70,13 +71,13 @@ export const oxphosLesson: LessonContent = {
       stem: "미토콘드리아 내막의 전자전달계에서 NADH와 FADH₂의 전자 전달 경로 및 구성 요소의 역할에 대한 설명으로 옳은 것은?",
       choices: [
         { key: "A", text: "복합체 II(숙신산 탈수소효소)는 전자를 CoQ로 전달하면서 기질의 H⁺를 막간공간으로 능동 수송한다." },
-        { key: "B", text: "FADH₂에서 유래한 전자는 복합체 II를 통해 CoQ로 전달되며, 이후 복합체 III·IV를 거칠 때 양성자 펌핑에 기여한다." },
+        { key: "B", text: "숙신산 산화에서 유래한 FADH₂의 전자는 복합체 II를 통해 CoQ로 전달되며, 이후 복합체 III·IV를 거칠 때 양성자 펌핑에 기여한다." },
         { key: "C", text: "전자전달계의 복합체 I·III·IV는 전자를 전달하는 동시에 ADP와 Pi를 결합시켜 ATP를 직접 합성한다." },
         { key: "D", text: "사이토크롬 c는 내막 지질 이중층 내부를 이동하며 복합체 I·II에서 전자를 받아 복합체 III으로 전달한다." },
         { key: "E", text: "복합체 IV에서 산소는 ADP와 직접 반응하여 ATP를 생성하는 원료로 소모된다." },
       ],
       answer_key: "B",
-      explanation_ko: "FADH₂의 전자는 복합체 I을 거치지 않고 복합체 II를 통해 CoQ로 전달된다. 복합체 II는 양성자를 펌핑하지 않으므로 FADH₂ 전자는 복합체 III·IV에서만 펌핑에 기여하며, NADH보다 PMF 형성 기여가 적다.",
+      explanation_ko: "시트르산 회로의 숙신산 산화에서 복합체 II에 결합된 FAD가 전자를 받아 FADH₂로 환원되고, 그 전자는 복합체 I을 거치지 않고 복합체 II를 통해 CoQ로 전달된다. 복합체 II는 양성자를 펌핑하지 않으므로 이 경로의 전자는 복합체 III·IV에서만 펌핑에 기여하며, NADH보다 PMF 형성 기여가 적다.",
       distractor_notes: {
         A: "복합체 II는 CoQ로 전자를 전달하지만 H⁺를 펌핑하지 않는다. 펌핑은 I·III·IV만.",
         C: "ETC는 PMF만 형성하고 ATP는 직접 합성하지 않는다. ATP 합성은 ATP 합성효소가 화학삼투로 수행.",
